@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <!-- Тимчасова картинка-заглушка для котика -->
+    <ImageView
+        android:id="@+id/characterImageView"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:src="@mipmap/ic_launcher"
+        android:layout_marginBottom="24dp"/>
+
+    <!-- Текст поточного рівня -->
+    <TextView
+        android:id="@+id/levelTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Рівень: 1"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- Текст шкали досвіду -->
+    <TextView
+        android:id="@+id/xpTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Досвід: 0 / 100"
+        android:textSize="18sp"
+        android:layout_marginBottom="32dp"/>
+
+    <!-- Кнопка виконання завдання -->
+    <Button
+        android:id="@+id/taskButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Віджатися 10 разів (+50 XP)"
+        android:textSize="18sp"/>
+
+</LinearLayout>
