@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Список завдань"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp"/>
+
+    <!-- Завдання 1 -->
+    <Button
+        android:id="@+id/btnTaskRun"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Пробігти 3 км (+30 XP)"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Завдання 2 -->
+    <Button
+        android:id="@+id/btnTaskPushups"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Віджатися 10 разів (+50 XP)"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Завдання 3 -->
+    <Button
+        android:id="@+id/btnTaskFood"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Приготувати їжу (+100 XP)"
+        android:layout_marginBottom="32dp"/>
+
+    <!-- Кнопка повернення -->
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Повернутися до котика"
+        android:backgroundTint="#FF5722"/>
+
+</LinearLayout>

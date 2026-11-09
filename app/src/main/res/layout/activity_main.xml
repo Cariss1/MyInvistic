@@ -11,7 +11,7 @@
         android:id="@+id/characterImageView"
         android:layout_width="150dp"
         android:layout_height="150dp"
-        android:src="@mipmap/ic_launcher"
+        android:background="@drawable/cat_animation"
         android:layout_marginBottom="24dp"/>
 
     <!-- Текст поточного рівня -->
@@ -40,5 +40,13 @@
         android:layout_height="wrap_content"
         android:text="Віджатися 10 разів (+50 XP)"
         android:textSize="18sp"/>
+
+    <Button
+        android:id="@+id/goToTasksButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Перейти до завдань"
+        android:layout_marginBottom="16dp"/>
+
 
 </LinearLayout>
