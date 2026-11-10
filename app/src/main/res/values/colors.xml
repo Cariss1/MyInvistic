@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Базові кольори Android -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Твоя нова естетика (Dark Sakura) -->
+    <color name="bg_dark">#1F1D20</color> <!-- Колір мокрого нічного асфальту -->
+    <color name="bg_card">#2F2B2F</color> <!-- Трохи світліший сірий для фону шкали -->
+    <color name="sakura_pink">#C28799</color> <!-- Колір пелюсток сакури з фото -->
+    <color name="sakura_light">#E8D1D8</color> <!-- Світло-рожевий для заголовків -->
+    <color name="text_muted">#9E9699</color> <!-- Сіро-рожевий для дрібного тексту -->
 </resources>

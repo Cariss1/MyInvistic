@@ -1,52 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
+    android:gravity="center_horizontal"
+    android:background="@color/bg_dark"
     android:padding="24dp">
 
-    <!-- Тимчасова картинка-заглушка для котика -->
+    <!-- Твій котик -->
     <ImageView
         android:id="@+id/characterImageView"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
         android:background="@drawable/cat_animation"
-        android:layout_marginBottom="24dp"/>
+        android:layout_marginBottom="40dp"/>
 
-    <!-- Текст поточного рівня -->
+    <!-- Текст поточного рівня (Світло-рожевий) -->
     <TextView
         android:id="@+id/levelTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Рівень: 1"
-        android:textSize="24sp"
+        android:textSize="28sp"
         android:textStyle="bold"
+        android:textColor="@color/sakura_light"
         android:layout_marginBottom="8dp"/>
 
-    <!-- Текст шкали досвіду -->
+    <!-- Текст шкали досвіду (Приглушений сірий) -->
     <TextView
         android:id="@+id/xpTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Досвід: 0 / 100"
-        android:textSize="18sp"
-        android:layout_marginBottom="32dp"/>
+        android:textSize="14sp"
+        android:textColor="@color/text_muted"
+        android:layout_marginBottom="12dp"/>
 
-    <!-- Кнопка виконання завдання -->
-    <Button
-        android:id="@+id/taskButton"
+    <!-- Наша нова кастомна шкала сакури -->
+    <ProgressBar
+        android:id="@+id/xpProgressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="280dp"
+        android:layout_height="16dp"
+        android:max="100"
+        android:progress="0"
+        android:progressDrawable="@drawable/progress_sakura"
+        android:layout_marginBottom="48dp"/>
+
+    <!-- Заголовок історії -->
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Віджатися 10 разів (+50 XP)"
-        android:textSize="18sp"/>
+        android:text="Останні дії:"
+        android:textColor="@color/sakura_light"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
 
-    <Button
-        android:id="@+id/goToTasksButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Перейти до завдань"
+    <!-- Сам список, який можна буде гортати -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/historyRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:layout_marginBottom="16dp"/>
 
+    <!-- Стилізована кнопка -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/goToTasksButton"
+        android:layout_width="wrap_content"
+        android:layout_height="56dp"
+        android:text="Перейти до завдань"
+        android:textSize="16sp"
+        android:textColor="@color/bg_dark"
+        app:backgroundTint="@color/sakura_pink"
+        app:cornerRadius="16dp"/>
 
 </LinearLayout>

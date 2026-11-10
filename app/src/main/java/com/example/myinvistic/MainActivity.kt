@@ -8,6 +8,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
 
 class MainActivity : AppCompatActivity() {
 
@@ -45,5 +46,18 @@ class MainActivity : AppCompatActivity() {
         // Оновлюємо цифри на екрані
         levelText.text = "Рівень: $currentLevel"
         xpText.text = "Досвід: $currentXp / $xpToNextLevel"
+
+        // Завантажуємо та нарізаємо історію
+        val historyString = sharedPref.getString("HISTORY", "") ?: ""
+        val historyList = if (historyString.isNotEmpty()) {
+            historyString.split(";;;").toList()
+        } else {
+            emptyList()
+        }
+
+        // Знаходимо RecyclerView і підключаємо Адаптер
+        val recyclerView = findViewById<androidx.recyclerview.widget.RecyclerView>(R.id.historyRecyclerView)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = HistoryAdapter(historyList)
     }
 }
