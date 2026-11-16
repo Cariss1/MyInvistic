@@ -1,9 +1,65 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Базова тема застосунку -->
     <style name="Base.Theme.MyInvistic" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">?attr/appAccent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
-    <style name="Theme.MyInvistic" parent="Base.Theme.MyInvistic" />
+    <!-- Поточна тема за замовчуванням (Сакура) -->
+    <style name="Theme.MyInvistic" parent="Theme.MyInvistic.Sakura" />
+
+    <!-- 1. 🌸 Сакура (Ніжна рожево-попеляста) -->
+    <style name="Theme.MyInvistic.Sakura" parent="Base.Theme.MyInvistic">
+        <item name="appBgDark">#1F1D20</item>
+        <item name="appBgCard">#2F2B2F</item>
+        <item name="appAccent">#C28799</item>
+        <item name="appAccentLight">#E8D1D8</item>
+        <item name="appTextMuted">#9E9699</item>
+    </style>
+
+    <!-- 2. 🌊 Гідро / Океан (Морський аквамарин Чайльда) -->
+    <style name="Theme.MyInvistic.Ocean" parent="Base.Theme.MyInvistic">
+        <item name="appBgDark">#121A24</item>
+        <item name="appBgCard">#1D2837</item>
+        <item name="appAccent">#4EA8DE</item>
+        <item name="appAccentLight">#D3ECF9</item>
+        <item name="appTextMuted">#86A5BA</item>
+    </style>
+
+    <!-- 3. ⚡ Електро / Неон (Глибокий аметистовий пурпур) -->
+    <style name="Theme.MyInvistic.Violet" parent="Base.Theme.MyInvistic">
+        <item name="appBgDark">#191424</item>
+        <item name="appBgCard">#261E36</item>
+        <item name="appAccent">#B565D8</item>
+        <item name="appAccentLight">#EBD6F9</item>
+        <item name="appTextMuted">#9E8BAF</item>
+    </style>
+
+    <!-- 4. 🌿 Смарагдовий Ліс (Дендро нефрит) -->
+    <style name="Theme.MyInvistic.Emerald" parent="Base.Theme.MyInvistic">
+        <item name="appBgDark">#131E17</item>
+        <item name="appBgCard">#1E2D23</item>
+        <item name="appAccent">#52B788</item>
+        <item name="appAccentLight">#D8F3DC</item>
+        <item name="appTextMuted">#8FA796</item>
+    </style>
+
+    <!-- 5. 🔥 Теплий Бурштин (Піро кораловий) -->
+    <style name="Theme.MyInvistic.Amber" parent="Base.Theme.MyInvistic">
+        <item name="appBgDark">#221915</item>
+        <item name="appBgCard">#32251E</item>
+        <item name="appAccent">#E76F51</item>
+        <item name="appAccentLight">#FDE2D4</item>
+        <item name="appTextMuted">#AA9287</item>
+    </style>
+
+    <!-- 6. 🖤 Опівнічний Монохром (AMOLED чорний та срібло) -->
+    <style name="Theme.MyInvistic.Midnight" parent="Base.Theme.MyInvistic">
+        <item name="appBgDark">#121212</item>
+        <item name="appBgCard">#222224</item>
+        <item name="appAccent">#E0E0E0</item>
+        <item name="appAccentLight">#FFFFFF</item>
+        <item name="appTextMuted">#8A8A8E</item>
+    </style>
 </resources>

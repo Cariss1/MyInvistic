@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Назва завдання"
-        android:textColor="@color/sakura_pink"
+        android:textColor="?attr/appAccent"
         android:textSize="16sp"
         android:textStyle="bold" />
 
@@ -21,7 +21,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Дата"
-        android:textColor="@color/text_muted"
+        android:textColor="?attr/appTextMuted"
         android:textSize="12sp"
         android:layout_marginTop="4dp"/>
 </LinearLayout>

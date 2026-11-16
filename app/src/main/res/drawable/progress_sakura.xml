@@ -3,15 +3,15 @@
     <!-- Темний фон шкали (незаповнена частина) -->
     <item android:id="@android:id/background">
         <shape>
-            <solid android:color="@color/bg_card" />
-            <corners android:radius="12dp" /> <!-- Закруглені краї -->
+            <solid android:color="?attr/appBgCard" />
+            <corners android:radius="12dp" />
         </shape>
     </item>
-    <!-- Рожеве заповнення (досвід) -->
+    <!-- Акцентне заповнення (досвід) -->
     <item android:id="@android:id/progress">
         <clip>
             <shape>
-                <solid android:color="@color/sakura_pink" />
+                <solid android:color="?attr/appAccent" />
                 <corners android:radius="12dp" />
             </shape>
         </clip>

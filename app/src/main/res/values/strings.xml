@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">My Invistic</string>
+    <string name="character_description">Персонаж</string>
+    <string name="level_default">Рівень: 1</string>
+    <string name="xp_default">Досвід: 0 / 100</string>
+    <string name="recent_actions">Останні дії:</string>
+    <string name="go_to_tasks">Перейти до завдань</string>
 </resources>

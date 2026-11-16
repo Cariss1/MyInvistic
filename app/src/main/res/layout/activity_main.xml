@@ -1,22 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainRootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center_horizontal"
-    android:background="@color/bg_dark"
+    android:background="?attr/appBgDark"
     android:padding="24dp">
 
-    <!-- Твій котик -->
-    <ImageView
-        android:id="@+id/characterImageView"
-        android:layout_width="160dp"
-        android:layout_height="160dp"
-        android:background="@drawable/cat_animation"
-        android:layout_marginBottom="40dp"/>
+    <!-- Верхня панель дій (перемикач персонажа та теми) -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp">
 
-    <!-- Текст поточного рівня (Світло-рожевий) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnChangeCharacter"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_alignParentStart="true"
+            android:text="Супутник ▾"
+            android:textColor="?attr/appAccentLight"
+            android:textSize="13sp"
+            app:backgroundTint="?attr/appBgCard"
+            app:cornerRadius="22dp" />
+
+        <ImageButton
+            android:id="@+id/btnChangeTheme"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_alignParentEnd="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Змінити тему"
+            android:padding="8dp"
+            android:src="@drawable/ic_palette"
+            app:tint="?attr/appAccent" />
+    </RelativeLayout>
+
+    <!-- Персонаж (Чайльд) з плавною зміною емоцій -->
+    <FrameLayout
+        android:id="@+id/characterContainer"
+        android:layout_width="240dp"
+        android:layout_height="240dp"
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/characterImageView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter" />
+
+        <ImageView
+            android:id="@+id/characterImageViewBack"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:alpha="0"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Текст поточного рівня -->
     <TextView
         android:id="@+id/levelTextView"
         android:layout_width="wrap_content"
@@ -24,20 +71,20 @@
         android:text="Рівень: 1"
         android:textSize="28sp"
         android:textStyle="bold"
-        android:textColor="@color/sakura_light"
+        android:textColor="?attr/appAccentLight"
         android:layout_marginBottom="8dp"/>
 
-    <!-- Текст шкали досвіду (Приглушений сірий) -->
+    <!-- Текст шкали досвіду -->
     <TextView
         android:id="@+id/xpTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Досвід: 0 / 100"
         android:textSize="14sp"
-        android:textColor="@color/text_muted"
+        android:textColor="?attr/appTextMuted"
         android:layout_marginBottom="12dp"/>
 
-    <!-- Наша нова кастомна шкала сакури -->
+    <!-- Кастомна шкала прогресу з підтримкою теми -->
     <ProgressBar
         android:id="@+id/xpProgressBar"
         style="?android:attr/progressBarStyleHorizontal"
@@ -46,14 +93,14 @@
         android:max="100"
         android:progress="0"
         android:progressDrawable="@drawable/progress_sakura"
-        android:layout_marginBottom="48dp"/>
+        android:layout_marginBottom="20dp"/>
 
     <!-- Заголовок історії -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Останні дії:"
-        android:textColor="@color/sakura_light"
+        android:textColor="?attr/appAccentLight"
         android:textSize="18sp"
         android:textStyle="bold"
         android:layout_marginBottom="8dp"/>
@@ -66,15 +113,36 @@
         android:layout_weight="1"
         android:layout_marginBottom="16dp"/>
 
-    <!-- Стилізована кнопка -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/goToTasksButton"
-        android:layout_width="wrap_content"
-        android:layout_height="56dp"
-        android:text="Перейти до завдань"
-        android:textSize="16sp"
-        android:textColor="@color/bg_dark"
-        app:backgroundTint="@color/sakura_pink"
-        app:cornerRadius="16dp"/>
+    <!-- Кнопки дій -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/goToChatButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="Чат з Чайльдом"
+            android:textColor="?attr/appBgDark"
+            android:textSize="14sp"
+            app:backgroundTint="?attr/appAccent"
+            app:cornerRadius="16dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/goToTasksButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Завдання"
+            android:textColor="?attr/appBgDark"
+            android:textSize="14sp"
+            app:backgroundTint="?attr/appAccent"
+            app:cornerRadius="16dp" />
+    </LinearLayout>
 
 </LinearLayout>

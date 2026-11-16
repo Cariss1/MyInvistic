@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="appBgDark" format="color" />
+    <attr name="appBgCard" format="color" />
+    <attr name="appAccent" format="color" />
+    <attr name="appAccentLight" format="color" />
+    <attr name="appTextMuted" format="color" />
+</resources>

@@ -1,12 +1,17 @@
 package com.example.myinvistic
 
-
 import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
-import android.widget.Button
-import androidx.appcompat.app.AppCompatActivity
 import android.view.View
-import androidx.core.content.ContextCompat
+import android.widget.Button
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import com.google.android.material.snackbar.Snackbar
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -15,8 +20,32 @@ import java.util.Locale
 class TasksActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeManager.applyTheme(this)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tasks)
+
+        val tasksRootLayout = findViewById<View>(R.id.tasksRootLayout)
+        val initialPaddingLeft = tasksRootLayout.paddingLeft
+        val initialPaddingTop = tasksRootLayout.paddingTop
+        val initialPaddingRight = tasksRootLayout.paddingRight
+        val initialPaddingBottom = tasksRootLayout.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(tasksRootLayout) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.updatePadding(
+                left = initialPaddingLeft + bars.left,
+                top = initialPaddingTop + bars.top,
+                right = initialPaddingRight + bars.right,
+                bottom = initialPaddingBottom + bars.bottom
+            )
+            insets
+        }
 
         // Знаходимо кнопки
         val btnRun = findViewById<Button>(R.id.btnTaskRun)
@@ -77,9 +106,11 @@ class TasksActivity : AppCompatActivity() {
         // Створюємо Snackbar
         val snackbar = Snackbar.make(rootView, "Отримано +$amount XP!", Snackbar.LENGTH_SHORT)
 
-        // Фарбуємо фон у наш темний колір bg_card, а текст — у sakura_light
-        snackbar.view.backgroundTintList = ContextCompat.getColorStateList(this, R.color.bg_card)
-        snackbar.setTextColor(ContextCompat.getColor(this, R.color.sakura_light))
+        // Фарбуємо фон у колір картки поточної теми, а текст — у світлий акцент
+        val cardBg = ThemeManager.getThemeColor(this, R.attr.appBgCard)
+        val textLight = ThemeManager.getThemeColor(this, R.attr.appAccentLight)
+        snackbar.view.backgroundTintList = android.content.res.ColorStateList.valueOf(cardBg)
+        snackbar.setTextColor(textLight)
 
         // Показуємо на екрані
         snackbar.show()

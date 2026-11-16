@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tasksRootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="24dp"
     android:gravity="center_horizontal"
-    android:background="@color/bg_dark">
+    android:background="?attr/appBgDark">
 
-    <!-- Заголовок екрана (Світло-рожевий) -->
+    <!-- Заголовок екрана -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Список завдань"
         android:textSize="28sp"
         android:textStyle="bold"
-        android:textColor="@color/sakura_light"
+        android:textColor="?attr/appAccentLight"
         android:layout_marginBottom="40dp"
         android:layout_marginTop="24dp"/>
 
@@ -26,8 +27,8 @@
         android:layout_height="64dp"
         android:text="Пробігти 3 км (+30 XP)"
         android:textSize="16sp"
-        android:textColor="@color/sakura_light"
-        app:backgroundTint="@color/bg_card"
+        android:textColor="?attr/appAccentLight"
+        app:backgroundTint="?attr/appBgCard"
         app:cornerRadius="16dp"
         android:layout_marginBottom="16dp"/>
 
@@ -38,8 +39,8 @@
         android:layout_height="64dp"
         android:text="Віджатися 10 разів (+50 XP)"
         android:textSize="16sp"
-        android:textColor="@color/sakura_light"
-        app:backgroundTint="@color/bg_card"
+        android:textColor="?attr/appAccentLight"
+        app:backgroundTint="?attr/appBgCard"
         app:cornerRadius="16dp"
         android:layout_marginBottom="16dp"/>
 
@@ -50,20 +51,20 @@
         android:layout_height="64dp"
         android:text="Приготувати їжу (+100 XP)"
         android:textSize="16sp"
-        android:textColor="@color/sakura_light"
-        app:backgroundTint="@color/bg_card"
+        android:textColor="?attr/appAccentLight"
+        app:backgroundTint="?attr/appBgCard"
         app:cornerRadius="16dp"
-        android:layout_marginBottom="48dp"/> <!-- Більший відступ перед кнопкою повернення -->
+        android:layout_marginBottom="48dp"/>
 
     <!-- Акцентна кнопка повернення -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBack"
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:text="Повернутися до котика"
+        android:text="Повернутися"
         android:textSize="16sp"
-        android:textColor="@color/bg_dark"
-        app:backgroundTint="@color/sakura_pink"
+        android:textColor="?attr/appBgDark"
+        app:backgroundTint="?attr/appAccent"
         app:cornerRadius="16dp"/>
 
 </LinearLayout>
