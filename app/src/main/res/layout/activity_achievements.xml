@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/achievementsRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/appBgDark"
+    android:orientation="vertical">
+
+    <!-- Верхня панель (Назад, Заголовок, Тема) -->
+    <LinearLayout
+        android:id="@+id/achievementsHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
+
+        <ImageButton
+            android:id="@+id/btnBackAchievements"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Назад"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="?attr/appAccentLight" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="Галерея досягнень"
+            android:textColor="?attr/appAccentLight"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnThemeAchievements"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Змінити тему"
+            android:padding="8dp"
+            android:src="@drawable/ic_palette"
+            app:tint="?attr/appAccent" />
+    </LinearLayout>
+
+    <!-- Перемикач супутника -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Супутник:"
+            android:textColor="?attr/appTextMuted"
+            android:textSize="13sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSwitchAchievementChar"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="Чайльд ▾"
+            android:textColor="?attr/appAccentLight"
+            android:textSize="13sp"
+            app:backgroundTint="?attr/appBgCard"
+            app:cornerRadius="20dp" />
+    </LinearLayout>
+
+    <!-- Картка статусу супутника -->
+    <LinearLayout
+        android:id="@+id/achievementCompanionCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_theme_item"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp">
+
+        <ImageView
+            android:id="@+id/ivAchievementCompanionAvatar"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginEnd="14dp"
+            android:contentDescription="Супутник"
+            tools:src="@drawable/childe_anim" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvAchievementCompanionName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/appAccentLight"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Чайльд (Tartaglia)" />
+
+            <TextView
+                android:id="@+id/tvAchievementProgress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="?attr/appAccent"
+                android:textSize="13sp"
+                tools:text="Рівень 5 • Відкрито 5 з 10 листів" />
+
+            <ProgressBar
+                android:id="@+id/pbAchievementLevel"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="8dp"
+                android:max="10"
+                android:progress="5"
+                android:progressDrawable="@drawable/progress_sakura" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Підзаголовок списку листів -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="8dp"
+        android:text="Листи привітання та еволюція відносин:"
+        android:textColor="?attr/appTextMuted"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Список листів досягнень -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvAchievements"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        tools:listitem="@layout/item_achievement_letter" />
+
+</LinearLayout>

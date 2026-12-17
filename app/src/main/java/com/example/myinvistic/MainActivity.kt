@@ -1,17 +1,19 @@
 package com.example.myinvistic
 
-import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -20,6 +22,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.snackbar.Snackbar
 
 class MainActivity : AppCompatActivity() {
 
@@ -62,6 +65,7 @@ class MainActivity : AppCompatActivity() {
 
                 btnChangeCharacter.text = "${newChar.shortName} ▾"
                 goToChatButton.text = "Чат з ${newChar.shortName}"
+                updateProgressUI()
 
                 // Плавна анімація перемикання персонажа
                 characterContainer.animate()
@@ -89,12 +93,37 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // Кнопка відкриття галереї досягнень
+        val btnAchievements = findViewById<ImageButton>(R.id.btnAchievements)
+        btnAchievements.setOnClickListener {
+            val intent = Intent(this, AchievementsActivity::class.java)
+            startActivity(intent)
+        }
+
         // Кнопка перемикання теми
         val btnChangeTheme = findViewById<View>(R.id.btnChangeTheme)
         btnChangeTheme.setOnClickListener {
             ThemeManager.showThemePickerDialog(this) {
                 recreate()
             }
+        }
+
+        // Кнопка скасування останньої виконаної дії
+        val btnUndoLastAction = findViewById<ImageButton>(R.id.btnUndoLastAction)
+        btnUndoLastAction.setOnClickListener {
+            val result = ProgressManager.undoLastAction(this)
+            if (result.success) {
+                updateProgressUI()
+                showSnackbar("Скасовано: '${result.undoneTaskName}' (-${result.undoneXp} XP)")
+            } else {
+                showSnackbar("Історія дій порожня — нічого скасовувати")
+            }
+        }
+
+        // Кнопка скидання всього прогресу до 0
+        val btnResetProgress = findViewById<ImageButton>(R.id.btnResetProgress)
+        btnResetProgress.setOnClickListener {
+            showResetConfirmDialog()
         }
 
         val mainRootLayout = findViewById<View>(R.id.mainRootLayout)
@@ -152,7 +181,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // 2. Кнопка переходу до завдань
+        // Кнопка переходу до завдань
         val goToTasksButton = findViewById<Button>(R.id.goToTasksButton)
         goToTasksButton.setOnClickListener {
             val intent = Intent(this, TasksActivity::class.java)
@@ -160,8 +189,47 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun showResetConfirmDialog() {
+        AlertDialog.Builder(this)
+            .setTitle("Почати спочатку?")
+            .setMessage("Весь накопичений рівень та досвід буде скинуто до 0 (Рівень 1, 0 XP), а історію дій очищено.\n\nТи дійсно хочеш скинути весь прогрес?")
+            .setPositiveButton("Скинути до нуля") { _, _ ->
+                ProgressManager.resetProgress(this)
+                updateProgressUI()
+                showSnackbar("Прогрес скинуто. Почни свій шлях заново!")
+            }
+            .setNegativeButton("Скасувати", null)
+            .show()
+    }
+
+    private fun showSnackbar(message: String) {
+        val rootView = findViewById<View>(android.R.id.content)
+        val snackbar = Snackbar.make(rootView, message, Snackbar.LENGTH_SHORT)
+        val cardBg = ThemeManager.getThemeColor(this, R.attr.appBgCard)
+        val textLight = ThemeManager.getThemeColor(this, R.attr.appAccentLight)
+        snackbar.view.backgroundTintList = ColorStateList.valueOf(cardBg)
+        snackbar.setTextColor(textLight)
+        snackbar.show()
+    }
+
+    private fun updateProgressUI() {
+        val progress = ProgressManager.getProgress(this)
+
+        val levelText = findViewById<TextView>(R.id.levelTextView)
+        val xpText = findViewById<TextView>(R.id.xpTextView)
+        val xpProgressBar = findViewById<ProgressBar>(R.id.xpProgressBar)
+
+        levelText.text = "Рівень: ${progress.level}"
+        xpText.text = "Досвід: ${progress.xp} / ${progress.xpToNext}"
+        xpProgressBar.max = progress.xpToNext
+        xpProgressBar.progress = progress.xp
+
+        val recyclerView = findViewById<RecyclerView>(R.id.historyRecyclerView)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = HistoryAdapter(progress.historyList)
+    }
+
     private fun switchEmotion(front: ImageView, back: ImageView) {
-        // Обираємо іншу емоцію з пулу (випадково, крім поточної)
         var nextIndex: Int
         do {
             nextIndex = emotionDrawables.indices.random()
@@ -172,7 +240,6 @@ class MainActivity : AppCompatActivity() {
         val currentView = if (isFrontActive) front else back
         val nextView = if (isFrontActive) back else front
 
-        // Завантажуємо нову емоцію у неактивний ImageView
         Glide.with(this)
             .load(nextDrawable)
             .into(nextView)
@@ -180,7 +247,6 @@ class MainActivity : AppCompatActivity() {
         nextView.visibility = View.VISIBLE
         nextView.alpha = 0f
 
-        // Плавний перехресний перехід (crossfade) між емоціями
         nextView.animate()
             .alpha(1f)
             .setDuration(350)
@@ -197,7 +263,6 @@ class MainActivity : AppCompatActivity() {
         isFrontActive = !isFrontActive
     }
 
-    // Оновлення прогресу та історії при поверненні на екран
     override fun onResume() {
         super.onResume()
 
@@ -230,34 +295,6 @@ class MainActivity : AppCompatActivity() {
             isFrontActive = true
         }
 
-        // Завантажуємо найсвіжіші дані з пам'яті
-        val sharedPref = getSharedPreferences("HabitQuestData", Context.MODE_PRIVATE)
-        val currentLevel = sharedPref.getInt("LEVEL", 1)
-        val currentXp = sharedPref.getInt("XP", 0)
-        val xpToNextLevel = sharedPref.getInt("XP_TO_NEXT", 100)
-
-        // Знаходимо текстові поля та шкалу
-        val levelText = findViewById<TextView>(R.id.levelTextView)
-        val xpText = findViewById<TextView>(R.id.xpTextView)
-        val xpProgressBar = findViewById<ProgressBar>(R.id.xpProgressBar)
-
-        // Оновлюємо цифри та шкалу на екрані
-        levelText.text = "Рівень: $currentLevel"
-        xpText.text = "Досвід: $currentXp / $xpToNextLevel"
-        xpProgressBar.max = xpToNextLevel
-        xpProgressBar.progress = currentXp
-
-        // Завантажуємо та нарізаємо історію
-        val historyString = sharedPref.getString("HISTORY", "") ?: ""
-        val historyList = if (historyString.isNotEmpty()) {
-            historyString.split(";;;").toList()
-        } else {
-            emptyList()
-        }
-
-        // Знаходимо RecyclerView і підключаємо Адаптер
-        val recyclerView = findViewById<RecyclerView>(R.id.historyRecyclerView)
-        recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter = HistoryAdapter(historyList)
+        updateProgressUI()
     }
 }

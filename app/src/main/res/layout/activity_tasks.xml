@@ -1,70 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/tasksRootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:gravity="center_horizontal"
-    android:background="?attr/appBgDark">
+    android:background="?attr/appBgDark"
+    android:orientation="vertical">
 
-    <!-- Заголовок екрана -->
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- Верхня панель (Назад, Заголовок, Зміна теми) -->
+    <LinearLayout
+        android:id="@+id/tasksHeader"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Список завдань"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="?attr/appAccentLight"
-        android:layout_marginBottom="40dp"
-        android:layout_marginTop="24dp"/>
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
 
-    <!-- Завдання 1 -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnTaskRun"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:text="Пробігти 3 км (+30 XP)"
-        android:textSize="16sp"
-        android:textColor="?attr/appAccentLight"
-        app:backgroundTint="?attr/appBgCard"
-        app:cornerRadius="16dp"
-        android:layout_marginBottom="16dp"/>
+        <ImageButton
+            android:id="@+id/btnBackTasks"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Назад"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="?attr/appAccentLight" />
 
-    <!-- Завдання 2 -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnTaskPushups"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:text="Віджатися 10 разів (+50 XP)"
-        android:textSize="16sp"
-        android:textColor="?attr/appAccentLight"
-        app:backgroundTint="?attr/appBgCard"
-        app:cornerRadius="16dp"
-        android:layout_marginBottom="16dp"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="Список завдань"
+            android:textColor="?attr/appAccentLight"
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
-    <!-- Завдання 3 -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnTaskFood"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:text="Приготувати їжу (+100 XP)"
-        android:textSize="16sp"
-        android:textColor="?attr/appAccentLight"
-        app:backgroundTint="?attr/appBgCard"
-        app:cornerRadius="16dp"
-        android:layout_marginBottom="48dp"/>
+        <ImageButton
+            android:id="@+id/btnUndoTasks"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Скасувати останнє завдання"
+            android:padding="8dp"
+            android:src="@drawable/ic_undo"
+            app:tint="?attr/appAccent" />
 
-    <!-- Акцентна кнопка повернення -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnBack"
+        <ImageButton
+            android:id="@+id/btnResetTasks"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Почати спочатку"
+            android:padding="8dp"
+            android:src="@drawable/ic_restart"
+            app:tint="?attr/appTextMuted" />
+
+        <ImageButton
+            android:id="@+id/btnThemeTasks"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Змінити тему"
+            android:padding="8dp"
+            android:src="@drawable/ic_palette"
+            app:tint="?attr/appAccent" />
+    </LinearLayout>
+
+    <!-- Банер активного компаньйона -->
+    <LinearLayout
+        android:id="@+id/companionBanner"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:text="Повернутися"
-        android:textSize="16sp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_theme_item"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/ivCompanionAvatar"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="Супутник"
+            tools:src="@drawable/childe_anim" />
+
+        <TextView
+            android:id="@+id/tvCompanionQuote"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="?attr/appAccentLight"
+            android:textSize="13sp"
+            tools:text="Виконуй щоденні квести або запропонуй власне випробування для тренування!" />
+    </LinearLayout>
+
+    <!-- Кнопка додавання завдання через ШІ -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAddNewTask"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="14dp"
+        android:text="+ Додати завдання (ШІ)"
         android:textColor="?attr/appBgDark"
+        android:textSize="15sp"
+        android:textStyle="bold"
         app:backgroundTint="?attr/appAccent"
-        app:cornerRadius="16dp"/>
+        app:cornerRadius="14dp"
+        app:icon="@drawable/ic_add"
+        app:iconGravity="textStart"
+        app:iconTint="?attr/appBgDark" />
+
+    <!-- Підзаголовок списку -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="8dp"
+        android:text="Доступні завдання (натисни для виконання):"
+        android:textColor="?attr/appTextMuted"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Список завдань -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvTasks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        tools:listitem="@layout/item_task" />
 
 </LinearLayout>

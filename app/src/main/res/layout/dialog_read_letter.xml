@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_theme_sheet"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="24dp">
+
+    <!-- Смужка-ручка шторки -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_input_field"
+        android:backgroundTint="#40FFFFFF" />
+
+    <!-- Заголовок та кнопка закриття -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toStartOf="@id/btnCloseLetter"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvLetterDialogTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/appAccentLight"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:text="Вірний друг на все життя" />
+
+            <TextView
+                android:id="@+id/tvLetterDialogStage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="?attr/appAccent"
+                android:textSize="13sp"
+                tools:text="Рівень 10 • Непорушний зв'язок та дружба" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnCloseLetter"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Закрити"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="?attr/appTextMuted" />
+    </RelativeLayout>
+
+    <!-- Персонаж відправник -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_theme_item"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/ivLetterSenderAvatar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="Відправник"
+            tools:src="@drawable/childe_anim" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvLetterSenderName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/appAccentLight"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Тарталья (Чайльд)" />
+
+            <TextView
+                android:id="@+id/tvLetterSenderTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:textColor="?attr/appTextMuted"
+                android:textSize="12sp"
+                tools:text="Одинадцятий Предвісник Фатуї" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Тіло листа -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/bg_theme_item"
+        android:maxHeight="320dp"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvLetterBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="6dp"
+                android:textColor="?attr/appAccentLight"
+                android:textSize="15sp"
+                tools:text="Рівень 10! Це неймовірно, Товаришу! Ти подолав колосальний шлях..." />
+
+            <TextView
+                android:id="@+id/tvLetterSignature"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="16dp"
+                android:textColor="?attr/appAccent"
+                android:textSize="14sp"
+                android:textStyle="italic|bold"
+                tools:text="— Назавжди твій друг, Аякс" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Кнопка закриття -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDoneLetter"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Зберегти в спогадах"
+        android:textColor="?attr/appBgDark"
+        android:textStyle="bold"
+        app:backgroundTint="?attr/appAccent"
+        app:cornerRadius="14dp" />
+
+</LinearLayout>

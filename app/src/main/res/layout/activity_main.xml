@@ -27,16 +27,32 @@
             app:backgroundTint="?attr/appBgCard"
             app:cornerRadius="22dp" />
 
-        <ImageButton
-            android:id="@+id/btnChangeTheme"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Змінити тему"
-            android:padding="8dp"
-            android:src="@drawable/ic_palette"
-            app:tint="?attr/appAccent" />
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnAchievements"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Галерея досягнень"
+                android:padding="8dp"
+                android:src="@drawable/ic_trophy"
+                app:tint="?attr/appAccent" />
+
+            <ImageButton
+                android:id="@+id/btnChangeTheme"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Змінити тему"
+                android:padding="8dp"
+                android:src="@drawable/ic_palette"
+                app:tint="?attr/appAccent" />
+        </LinearLayout>
     </RelativeLayout>
 
     <!-- Персонаж (Чайльд) з плавною зміною емоцій -->
@@ -95,15 +111,44 @@
         android:progressDrawable="@drawable/progress_sakura"
         android:layout_marginBottom="20dp"/>
 
-    <!-- Заголовок історії -->
-    <TextView
+    <!-- Заголовок історії та кнопки скасування / скидання -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Останні дії:"
-        android:textColor="?attr/appAccentLight"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="8dp"/>
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Останні дії:"
+            android:textColor="?attr/appAccentLight"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnUndoLastAction"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Скасувати останнє завдання"
+            android:padding="7dp"
+            android:src="@drawable/ic_undo"
+            app:tint="?attr/appAccent" />
+
+        <ImageButton
+            android:id="@+id/btnResetProgress"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Почати спочатку (скинути досвід)"
+            android:padding="7dp"
+            android:src="@drawable/ic_restart"
+            app:tint="?attr/appTextMuted" />
+    </LinearLayout>
 
     <!-- Сам список, який можна буде гортати -->
     <androidx.recyclerview.widget.RecyclerView

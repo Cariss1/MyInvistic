@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/llTaskItemRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_theme_item"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="12dp">
+
+    <!-- Іконка квесту -->
+    <ImageView
+        android:id="@+id/ivTaskIcon"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_xp_chip"
+        android:padding="7dp"
+        android:src="@drawable/ic_bolt"
+        app:tint="?attr/appAccent" />
+
+    <!-- Назва завдання та коментар ШІ -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvTaskTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="?attr/appAccentLight"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="Пробігти 3 км" />
+
+        <TextView
+            android:id="@+id/tvTaskAiReason"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="?attr/appTextMuted"
+            android:textSize="11sp"
+            android:textStyle="italic"
+            android:visibility="gone"
+            tools:text="Тренування витривалості та сили волі."
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- Бейдж з кількістю досвіду (XP) -->
+    <TextView
+        android:id="@+id/tvTaskXp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/bg_xp_chip"
+        android:paddingStart="10dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="4dp"
+        android:textColor="?attr/appAccent"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="+30 XP" />
+
+    <!-- Кнопка видалення (тільки для користувацьких завдань) -->
+    <ImageButton
+        android:id="@+id/ibDeleteTask"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Видалити завдання"
+        android:padding="6dp"
+        android:src="@drawable/ic_trash"
+        android:visibility="gone"
+        app:tint="?attr/appTextMuted"
+        tools:visibility="visible" />
+
+</LinearLayout>
